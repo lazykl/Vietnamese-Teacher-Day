@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc mừng ngày Nhà giáo Việt Nam 20/11</title>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Dancing+Script:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Envelope Styles */
+        .envelope {
+            position: relative;
+            width: 400px;
+            height: 280px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 10;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff9fce 0%, #ffc0e0 100%);
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #ff85c0 0%, #ffa6d4 100%);
+            transform-origin: top center;
+            border-radius: 0 0 10px 10px;
+            transition: transform 0.8s ease;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.2);
+            z-index: 5;
+        }
+
+        .envelope.opened .envelope-flap {
+            transform: rotateX(-180deg);
+        }
+
+        .heart-decoration {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #ff1493;
+            z-index: 6;
+        }
+
+        .heart-decoration::before,
+        .heart-decoration::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ff1493;
+        }
+
+        .heart-decoration::before {
+            top: -15px;
+            left: 0;
+        }
+
+        .heart-decoration::after {
+            top: 0;
+            left: 15px;
+        }
+
+        .heart-decoration {
+            transform: translateX(-50%) rotate(-45deg);
+        }
+
+        /* Letter Styles */
+        .letter {
+            position: absolute;
+            width: 500px;
+            max-height: 90vh;
+            background: #fffaf0;
+            padding: 50px 40px;
+            border-radius: 5px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 1s ease;
+            z-index: 1;
+            border: 2px solid #f5e6d3;
+            overflow-y: auto;
+        }
+
+        .letter.show {
+            opacity: 1;
+            transform: translateY(0);
+            z-index: 15;
+        }
+
+        .letter-content {
+            text-align: center;
+            position: relative;
+        }
+
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            font-weight: 700;
+            color: #ff1493;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .letter-body {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 18px;
+            color: #333;
+            line-height: 1.8;
+            text-align: left;
+            margin-bottom: 30px;
+            text-indent: 30px;
+        }
+
+        .letter-body p {
+            margin-bottom: 15px;
+        }
+
+        /* Decorative elements on letter */
+        .letter::before {
+            content: "🌸";
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 28px;
+            opacity: 0.6;
+        }
+
+        .letter::after {
+            content: "🌸";
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 28px;
+            opacity: 0.6;
+        }
+
+        .flower-left {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 24px;
+            opacity: 0.7;
+        }
+
+        .flower-right {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 24px;
+            opacity: 0.7;
+        }
+
+        .decorative-line {
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ffb7d5, transparent);
+            margin: 20px auto;
+        }
+
+        /* Photo Frame Styles */
+        .photo-frame {
+            width: 240px;
+            height: 180px;
+            margin: 30px auto;
+            padding: 10px;
+            background: white;
+            box-shadow: 
+                0 0 0 1px #e0e0e0,
+                0 0 0 10px white,
+                0 0 0 11px #d0d0d0,
+                0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: rotate(-4deg);
+            position: relative;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Particle Animation */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 20;
+            animation: fall 4s linear forwards;
+            opacity: 0;
+        }
+
+        .cherry-blossom {
+            width: 20px;
+            height: 20px;
+            color: #ffb7d5;
+            font-size: 20px;
+        }
+
+        .heart-particle {
+            width: 15px;
+            height: 15px;
+            color: #ff69b4;
+            font-size: 15px;
+        }
+
+        @keyframes fall {
+            0% {
+                bottom: 0;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(100px) rotate(720deg);
+            }
+        }
+
+        /* Custom scrollbar for letter */
+        .letter::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter::-webkit-scrollbar-track {
+            background: #f5e6d3;
+            border-radius: 10px;
+        }
+
+        .letter::-webkit-scrollbar-thumb {
+            background: #ffb7d5;
+            border-radius: 10px;
+        }
+
+        .letter::-webkit-scrollbar-thumb:hover {
+            background: #ff9fce;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .envelope {
+                width: 320px;
+                height: 224px;
+            }
+
+            .letter {
+                width: 90%;
+                max-width: 380px;
+                padding: 35px 25px;
+            }
+
+            .letter-title {
+                font-size: 28px;
+            }
+
+            .letter-body {
+                font-size: 16px;
+            }
+
+            .photo-frame {
+                width: 200px;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .letter {
+                padding: 30px 20px;
+            }
+
+            .letter-title {
+                font-size: 24px;
+            }
+
+            .letter-body {
+                font-size: 15px;
+            }
+
+            .photo-frame {
+                width: 180px;
+                height: 135px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="envelope" id="envelope">
+            <div class="envelope-body"></div>
+            <div class="envelope-flap">
+                <div class="heart-decoration"></div>
+            </div>
+        </div>
+
+        <div class="letter" id="letter">
+            <div class="letter-content">
+                <div class="letter-title">
+                    Happy Vietnamese<br>Teachers' Day
+                </div>
+
+                <div class="decorative-line"></div>
+
+                <div class="letter-body">
+                    <p><strong>Kính gửi cô Hằng,</strong></p>
+                    <p>Cô và chúng em đã cùng đồng hành với nhau cũng đã hơn 2 năm rồi, khoảng thời gian không quá ngắn cũng chẳng quá dài nhưng đủ để chúng em cảm nhận được thứ mà cô muốn truyền tải tới chúng em về cả tình cảm và kiến thức.</p>
+                    <p>Chúng em cảm ơn cô vì đã luôn tận tâm hướng dẫn bọn em từng chút một ngay cả khi đó là những từ vựng nâng cao hay cấu trúc khó hiểu. Điều đó giúp chúng em tự tin hơn và tiến bộ từng mỗi ngày.</p>
+                    <p>Nhân ngày 20/11 chúng em muốn bày tỏ sự biết ơn ấy qua lời chúc này. Sự kiên nhẫn, tận tâm mà cô truyền cho chúng em, nó khiến chúng em tin vào khả năng của bản thân và cố gắng hết sức để không phụ lòng cô ạ.</p>
+                </div>
+
+                <div class="decorative-line"></div>
+
+                <div class="photo-frame">
+                    <a href='https://postimg.cc/rKj2XKwn' target='_blank'><img src='https://i.postimg.cc/rKj2XKwn/z7210554597560-2a2699ee0e3d45130910c87675193dbd.jpg' border='0' alt='z7210554597560-2a2699ee0e3d45130910c87675193dbd'></a>
+                </div>
+
+                <div class="flower-left">🌺</div>
+                <div class="flower-right">💐</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        const letter = document.getElementById('letter');
+        let isOpened = false;
+
+        envelope.addEventListener('click', function() {
+            if (!isOpened) {
+                isOpened = true;
+                
+                // Open envelope
+                envelope.classList.add('opened');
+                
+                // Show letter after a delay
+                setTimeout(() => {
+                    letter.classList.add('show');
+                }, 400);
+                
+                // Create particles
+                createParticles();
+                
+                // Hide envelope after animation
+                setTimeout(() => {
+                    envelope.style.opacity = '0';
+                    envelope.style.transform = 'scale(0.8)';
+                }, 800);
+            }
+        });
+
+        function createParticles() {
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    createParticle();
+                }, i * 80);
+            }
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Randomly choose between cherry blossom and heart
+            if (Math.random() > 0.5) {
+                particle.classList.add('cherry-blossom');
+                particle.innerHTML = '🌸';
+            } else {
+                particle.classList.add('heart-particle');
+                particle.innerHTML = '💗';
+            }
+            
+            // Random horizontal position
+            particle.style.left = Math.random() * 100 + '%';
+            
+            // Random animation duration
+            const duration = 3 + Math.random() * 2;
+            particle.style.animationDuration = duration + 's';
+            
+            // Random horizontal drift
+            const drift = (Math.random() - 0.5) * 200;
+            particle.style.setProperty('--drift', drift + 'px');
+            
+            document.body.appendChild(particle);
+            
+            // Remove particle after animation
+            setTimeout(() => {
+                particle.remove();
+            }, duration * 1000);
+        }
+
+        // Enhanced fall animation with drift
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                0% {
+                    bottom: 0;
+                    opacity: 0;
+                    transform: translateX(0) rotate(0deg);
+                }
+                10% {
+                    opacity: 1;
+                }
+                90% {
+                    opacity: 1;
+                }
+                100% {
+                    bottom: 100vh;
+                    opacity: 0;
+                    transform: translateX(var(--drift, 100px)) rotate(720deg);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
